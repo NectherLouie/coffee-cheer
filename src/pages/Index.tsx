@@ -75,6 +75,30 @@ const Index = () => {
     },
   });
 
+  const updateRecipient = useMutation({
+    mutationFn: async ({ id, name, drinks }: { id: string; name: string; drinks: number }) => {
+      const { error } = await supabase
+        .from("recipients")
+        .update({ name, drinks_remaining: drinks })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["recipients"] });
+      toast({
+        title: "Recipient updated",
+        description: "The recipient details have been saved.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to update recipient. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const redeemDrink = async () => {
     if (!selectedRecipient || selectedRecipient.drinks_remaining <= 0) return;
 
@@ -214,6 +238,7 @@ const Index = () => {
                   drinksRemaining={recipient.drinks_remaining}
                   onClick={() => setSelectedRecipient(recipient)}
                   onDelete={() => deleteRecipient.mutate(recipient.id)}
+                  onEdit={(id, name, drinks) => updateRecipient.mutate({ id, name, drinks })}
                 />
               ))}
             </div>
