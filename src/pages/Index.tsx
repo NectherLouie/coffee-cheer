@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Coffee, Share2 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,6 +6,7 @@ import { RecipientCard } from "@/components/RecipientCard";
 import { AddRecipientDialog } from "@/components/AddRecipientDialog";
 import { RecipientProfile } from "@/components/RecipientProfile";
 import { RedeemConfirmDialog } from "@/components/RedeemConfirmDialog";
+import { LoginDialog } from "@/components/LoginDialog";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 
@@ -17,6 +18,9 @@ interface Recipient {
 }
 
 const Index = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    return sessionStorage.getItem("admin_authenticated") === "true";
+  });
   const [selectedRecipient, setSelectedRecipient] = useState<Recipient | null>(null);
   const [showRedeemDialog, setShowRedeemDialog] = useState(false);
   const [isRedeeming, setIsRedeeming] = useState(false);
@@ -150,6 +154,18 @@ const Index = () => {
       description: "Share this link with gift card recipients.",
     });
   };
+
+  // Show login dialog if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <LoginDialog 
+          open={!isAuthenticated} 
+          onSuccess={() => setIsAuthenticated(true)} 
+        />
+      </div>
+    );
+  }
 
   if (selectedRecipient) {
     return (
