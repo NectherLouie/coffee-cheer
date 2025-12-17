@@ -1,6 +1,7 @@
 import { Coffee, Trash2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { EditRecipientDialog } from "./EditRecipientDialog";
 
 interface RecipientCardProps {
   id: string;
@@ -8,9 +9,10 @@ interface RecipientCardProps {
   drinksRemaining: number;
   onClick: () => void;
   onDelete: () => void;
+  onEdit: (id: string, name: string, drinks: number) => void;
 }
 
-export function RecipientCard({ id, name, drinksRemaining, onClick, onDelete }: RecipientCardProps) {
+export function RecipientCard({ id, name, drinksRemaining, onClick, onDelete, onEdit }: RecipientCardProps) {
   const maxDrinks = 5;
   const filledCups = Math.min(drinksRemaining, maxDrinks);
   const emptyCups = maxDrinks - filledCups;
@@ -32,17 +34,25 @@ export function RecipientCard({ id, name, drinksRemaining, onClick, onDelete }: 
               {drinksRemaining > 0 ? `${drinksRemaining} drinks left` : "No drinks remaining"}
             </p>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-            onClick={(e) => {
-              e.stopPropagation();
-              onDelete();
-            }}
-          >
-            <Trash2 className="h-4 w-4" />
-          </Button>
+          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <EditRecipientDialog
+              id={id}
+              currentName={name}
+              currentDrinks={drinksRemaining}
+              onSave={onEdit}
+            />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+              onClick={(e) => {
+                e.stopPropagation();
+                onDelete();
+              }}
+            >
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
 
         <div className="flex gap-2">
