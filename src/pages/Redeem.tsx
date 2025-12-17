@@ -104,9 +104,9 @@ const Redeem = () => {
             <p className="text-sm text-muted-foreground mb-8">
               You have{" "}
               <span className="text-primary font-semibold">
-                {selectedRecipient.drinks_remaining - 1}
+                {selectedRecipient.drinks_remaining}
               </span>{" "}
-              {selectedRecipient.drinks_remaining - 1 === 1 ? "drink" : "drinks"} remaining.
+              {selectedRecipient.drinks_remaining === 1 ? "drink" : "drinks"} remaining.
             </p>
             <Button onClick={resetForm} variant="outline">
               Redeem Another
