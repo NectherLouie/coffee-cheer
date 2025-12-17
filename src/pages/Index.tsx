@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Coffee, Share2 } from "lucide-react";
+import { Coffee, Share2, LogOut, UserPlus } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { RecipientCard } from "@/components/RecipientCard";
@@ -212,17 +212,31 @@ const Index = () => {
           </header>
 
           {/* Actions */}
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-10">
+          <div className="flex justify-center gap-3 mb-10">
             <AddRecipientDialog
               onAdd={(name, drinks) => addRecipient.mutate({ name, drinks })}
+              iconOnly
             />
             <Button
               variant="outline"
+              size="icon"
               onClick={copyRedeemLink}
-              className="gap-2 border-border hover:border-primary/50 hover:bg-primary/5"
+              className="border-border hover:border-primary/50 hover:bg-primary/5"
+              title="Copy Redeem Link"
             >
               <Share2 className="h-4 w-4" />
-              Copy Redeem Link
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => {
+                sessionStorage.removeItem("admin_authenticated");
+                setIsAuthenticated(false);
+              }}
+              className="border-border hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive"
+              title="Logout"
+            >
+              <LogOut className="h-4 w-4" />
             </Button>
           </div>
 

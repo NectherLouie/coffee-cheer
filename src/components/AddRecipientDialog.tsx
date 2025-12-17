@@ -14,9 +14,10 @@ import { Label } from "@/components/ui/label";
 
 interface AddRecipientDialogProps {
   onAdd: (name: string, drinks: number) => void;
+  iconOnly?: boolean;
 }
 
-export function AddRecipientDialog({ onAdd }: AddRecipientDialogProps) {
+export function AddRecipientDialog({ onAdd, iconOnly = false }: AddRecipientDialogProps) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [drinks, setDrinks] = useState(5);
@@ -34,9 +35,13 @@ export function AddRecipientDialog({ onAdd }: AddRecipientDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="gap-2 glow-green hover:glow-green-lg transition-all">
+        <Button 
+          size={iconOnly ? "icon" : "default"}
+          className={iconOnly ? "glow-green hover:glow-green-lg transition-all" : "gap-2 glow-green hover:glow-green-lg transition-all"}
+          title="Add Recipient"
+        >
           <UserPlus className="h-4 w-4" />
-          Add Recipient
+          {!iconOnly && "Add Recipient"}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md bg-card border-border">
